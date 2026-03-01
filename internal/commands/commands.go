@@ -213,6 +213,36 @@ func (a *App) RunUncheck(listNameOrID, itemName string) error {
 	return a.setItemCrossedOff(listNameOrID, itemName, false)
 }
 
+// RunDelete handles the "delete" command.
+func (a *App) RunDelete(listNameOrID, itemName string) error {
+	listID, err := a.resolveListID(listNameOrID)
+	if err != nil {
+		return err
+	}
+
+	// Ensure items are synced
+	cachedList, _ := a.Store.FindListByName(listNameOrID)
+	versionID := ""
+	if cachedList != nil {
+		versionID = cachedList.VersionID
+	}
+	if syncErr := a.syncListItems(listID, versionID); syncErr != nil {
+		return syncErr
+	}
+
+	item, err := a.Store.FindItemByName(listID, itemName)
+	if err != nil {
+		return fmt.Errorf("finding item: %w", err)
+	}
+
+	if delErr := a.Client.DeleteItem(listID, item.ID); delErr != nil {
+		return fmt.Errorf("deleting item: %w", delErr)
+	}
+
+	fmt.Printf("🗑️ Deleted %q\n", item.Value)
+	return nil
+}
+
 func (a *App) setItemCrossedOff(listNameOrID, itemName string, crossedOff bool) error {
 	listID, err := a.resolveListID(listNameOrID)
 	if err != nil {

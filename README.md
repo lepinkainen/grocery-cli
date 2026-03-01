@@ -8,6 +8,7 @@ A small Go CLI for managing [OurGroceries](https://www.ourgroceries.com/) shoppi
 - Show items in a list (active only, or all)
 - Add items
 - Check / uncheck items
+- Delete items permanently
 - Local SQLite cache for faster reads
 
 ## Setup
@@ -35,6 +36,7 @@ Binary is written to `build/grocery-cli`.
 ./build/grocery-cli add "My List" "Milk" --qty 2
 ./build/grocery-cli check "My List" "Milk"
 ./build/grocery-cli uncheck "My List" "Milk"
+./build/grocery-cli delete "My List" "Milk"
 ./build/grocery-cli version
 ```
 

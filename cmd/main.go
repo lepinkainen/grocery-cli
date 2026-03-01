@@ -21,6 +21,7 @@ type CLI struct {
 	Add     AddCmd     `cmd:"" help:"Add item to a list"`
 	Check   CheckCmd   `cmd:"" help:"Cross off an item"`
 	Uncheck UncheckCmd `cmd:"" help:"Uncross an item"`
+	Delete  DeleteCmd  `cmd:"" help:"Delete an item permanently"`
 
 	Version VersionCmd `cmd:"" help:"Show version"`
 }
@@ -49,6 +50,12 @@ type CheckCmd struct {
 
 // UncheckCmd uncrosses an item.
 type UncheckCmd struct {
+	List string `arg:"" help:"List name or ID"`
+	Item string `arg:"" help:"Item name"`
+}
+
+// DeleteCmd permanently deletes an item.
+type DeleteCmd struct {
 	List string `arg:"" help:"List name or ID"`
 	Item string `arg:"" help:"Item name"`
 }
@@ -124,6 +131,8 @@ func runCommand(ctx *kong.Context, cli *CLI, app *commands.App) error {
 		return app.RunCheck(cli.Check.List, cli.Check.Item)
 	case "uncheck <list> <item>":
 		return app.RunUncheck(cli.Uncheck.List, cli.Uncheck.Item)
+	case "delete <list> <item>":
+		return app.RunDelete(cli.Delete.List, cli.Delete.Item)
 	case "version":
 		fmt.Println(Version)
 		return nil

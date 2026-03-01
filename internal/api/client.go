@@ -276,6 +276,20 @@ func (c *Client) SetItemCrossedOff(listID, itemID string, crossedOff bool) error
 	return nil
 }
 
+// DeleteItem permanently deletes an item from a list.
+func (c *Client) DeleteItem(listID, itemID string) error {
+	_, err := c.apiRequest("/your-lists/list/"+listID, map[string]any{
+		"command": "deleteItem",
+		"listId":  listID,
+		"itemId":  itemID,
+	})
+	if err != nil {
+		return fmt.Errorf("deleting item: %w", err)
+	}
+
+	return nil
+}
+
 // ParseOverviewResponse parses a raw JSON overview response. Exported for testing.
 func ParseOverviewResponse(data []byte) ([]List, error) {
 	var resp overviewResponse

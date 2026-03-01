@@ -235,6 +235,27 @@ Marks an item as crossed off (checked) or uncrossed (unchecked).
 
 ---
 
+### deleteItem
+
+Permanently deletes an item from a list.
+
+**Endpoint**: `POST /your-lists/list/{listId}`
+
+**Request body**:
+```json
+{
+  "command": "deleteItem",
+  "listId": "{listId}",
+  "itemId": "{itemId}",
+  "teamId": "{teamId}"
+}
+```
+
+**Response**:
+Returns an updated `list` object (same shape as `getList` response's `list` field).
+
+---
+
 ## Authentication Configuration
 
 The client requires two environment variables (can also be provided via a `.env` file):
@@ -266,3 +287,4 @@ The client uses a local SQLite database to cache lists and items:
 | `getList`           | POST   | `/your-lists/list/{listId}`   | Get items in a list        |
 | `insertItem`        | POST   | `/your-lists/list/{listId}`   | Add item to a list         |
 | `setItemCrossedOff` | POST   | `/your-lists/list/{listId}`   | Check/uncheck an item      |
+| `deleteItem`        | POST   | `/your-lists/list/{listId}`   | Permanently delete an item |
